@@ -59,7 +59,7 @@ h1{font-size:clamp(38px,5.6vw,66px);line-height:1.04;letter-spacing:-.03em;font-
 .fr:hover{outline-color:var(--cy)}
 .fr img{border-radius:11px;width:100%;height:100%;object-fit:cover}
 .fr .lb{position:absolute;left:0;top:-23px;font:500 11px/1 'JetBrains Mono',monospace;color:var(--cy);white-space:nowrap}
-.f1{left:0;top:30px;width:330px;--z:20px}.f2{right:0;top:96px;width:270px;--z:70px;animation-delay:-2.5s}
+.f1{left:0;top:30px;width:330px;--z:20px}.f2{right:18px;top:96px;width:250px;--z:70px;animation-delay:-2.5s}
 .f3{left:64px;top:250px;width:330px;--z:45px;animation-delay:-4.5s}
 @keyframes fl{0%,100%{transform:translate3d(0,0,var(--z))}50%{transform:translate3d(0,-11px,var(--z))}}
 .cur{position:absolute;z-index:6;left:22%;top:30%;pointer-events:none;animation:cur 11s ease-in-out infinite;transform:translateZ(120px)}
@@ -304,7 +304,7 @@ var PR=[
 var pw=$('#works'),pm=$('#pmore'),pfil='all',pexp=false,LIM=8;
 function pcard(p){
  var a=el('article','work sp rv in'+(p[7]?' ft':''));
- var nm=p[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ var nm=p[1].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  a.innerHTML='<div class="bar"><i></i><i></i><i></i><span>'+nm+'.fig</span></div>';
  var sb=el('button','shot','<img src="'+p[0]+'" alt="Presentación del proyecto '+p[1]+'" loading="lazy" width="1000" height="625"><em>Ampliar ⤢</em>');
  sb.setAttribute('aria-label','Ampliar '+p[1]);
