@@ -177,7 +177,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div>
 <div class="stage" id="stage" aria-hidden="true"><div class="tilt" id="tilt">
 <div class="fr f1"><span class="lb">SIMAS Torreón App</span><img src="p-simas.webp" alt="" width="800" height="450"></div>
-<div class="fr f2"><span class="lb">Marca el Cambio</span><img src="p-marca-el-cambio.webp" alt="" width="394" height="255"></div>
+<div class="fr f2"><span class="lb">Marca el Cambio</span><img src="p-marca-app.webp" alt="" width="1000" height="625"></div>
 <div class="fr f3"><span class="lb">Gómez Palacio</span><img src="p-gomez-palacio.webp" alt="" width="1000" height="625"></div>
 <div class="cur"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l17 8.5-7.4 2.3L8.5 21z" fill="#f472b6" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Gabo</span></div>
 </div></div>
@@ -284,9 +284,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&md.classLis
 /* proyectos */
 var PR=[
 ['p-simas.webp','SIMAS Torreón App','mobile',['App móvil','UI','UX'],'Del recibo al pago en un solo flujo: consulta, pago y reporte desde la app.','https://www.figma.com/design/321l0atcirZrFsDytGvmR6/SIMAS',1,1],
-['p-marca-el-cambio.webp','Marca el Cambio','mobile',['App móvil','UI','iOS · Android'],'Interfaz de una app móvil con mapa de reportes, listado con fotos y perfil de usuario, en una identidad azul marino.','https://www.figma.com/design/OfIgNnsIXSALxoRkvJPyPt/proyecto',0,1,['Otra versión del archivo','https://www.figma.com/design/yj2d6hfSaKhp36HlMpmoKu/proyecto--Copy-']],
+['p-marca-app.webp','Marca el Cambio','mobile',['App móvil','UI','UX'],'App ciudadana de reportes: inicio, mapa de incidentes, detalle con fotos, botón SOS, listado de reportes y perfil, con una identidad azul marino.','https://www.figma.com/design/hgkpvbZa2WYtQ1SvWe3GIa/Untitled',1,1],
 ['p-gomez-palacio.webp','Gómez Palacio','mobile',['App móvil','Flujo completo','UX'],'Inicio de sesión, registro, mapa de reportes, noticias, perfil, notificaciones y detalle con fotos.','https://www.figma.com/design/yjGsg4kkq1Jedhdx8YJnuI/Untitled',0],
 ['p-torreon.webp','TORREON','mobile',['App móvil','UI'],'Versión de la app con bienvenida, mapa de reportes y detalle de cada reporte, con un sistema visual en rojo.','https://www.figma.com/design/pKJxVb1XMueWadsPlphnUc/TORREON',1],
+['p-marca-el-cambio.webp','Marca el Cambio · primera versión','mobile',['App móvil','UI','iOS · Android'],'Primera versión de la interfaz: mapa de reportes, listado con fotos y perfil de usuario, en una identidad azul marino.','https://www.figma.com/design/OfIgNnsIXSALxoRkvJPyPt/proyecto',0,0,['Otra versión del archivo','https://www.figma.com/design/yj2d6hfSaKhp36HlMpmoKu/proyecto--Copy-']],
 ['p-hamet.webp','HAMET Industriales','web',['Web','Rediseño'],'Rediseño del sitio corporativo: portada, quiénes somos, proyectos y clientes, con mockups en laptop.','https://www.figma.com/design/ZTTM24xuLe09Dxwgt1qNPs/Redise%C3%B1o-pagina-web',0],
 ['p-anbiel-store.webp','Anbiel Store app','mobile',['App móvil','UI'],'App de tienda: catálogo, detalle de producto, perfil y mapa, en tonos verdes.','https://www.figma.com/design/xKubDWIZ01pj5OZ7MhZg3e/Anbiel-Store-app',0],
 ['p-carniceria.webp','Carnicería app','mobile',['App móvil','UI'],'App para pedir carne: registro, catálogo con fotos y detalle de producto, en rojo.','https://www.figma.com/design/rb5mAYETH8n47ODu7SS9Ua/Carniceria',0],
@@ -299,8 +300,7 @@ var PR=[
 ['p-xent.webp','XENT','web',['Web','UI'],'Plataforma web con un gran conjunto de pantallas: tablas, formularios y tableros.','https://www.figma.com/design/Ln5syL4FPoR8OOPZ4SMLeI/XENT',1],
 ['p-plataforma-web.webp','Plataforma web','web',['Web','UI'],'Tablero y pantallas de gestión para una plataforma web.','https://www.figma.com/design/p8sj9rO9DLAW0zRUvXT0q8/Untitled',1],
 ['p-ciro-mexico.webp','CIRO México','mobile',['App móvil','UI'],'Pantallas de una app móvil con listados y perfiles, y presentación con mockups.','https://www.figma.com/design/QyjDSYSfOQZGqZXjYuOoCk/Untitled',1],
-['p-sistema-movil.webp','App móvil · sistema completo','mobile',['App móvil','UX'],'Gran mapa de flujos y pantallas de una app móvil completa.','https://www.figma.com/design/N7MetJQaO1fgHTnjp43CzF/Untitled',1],
-['p-app-nuevo.webp','App móvil · nuevo','mobile',['App móvil','UX'],'Flujos y pantallas de una app móvil (proyecto reciente).','https://www.figma.com/design/hgkpvbZa2WYtQ1SvWe3GIa/Untitled',1]];
+['p-sistema-movil.webp','App móvil · sistema completo','mobile',['App móvil','UX'],'Gran mapa de flujos y pantallas de una app móvil completa.','https://www.figma.com/design/N7MetJQaO1fgHTnjp43CzF/Untitled',1]];
 var pw=$('#works'),pm=$('#pmore'),pfil='all',pexp=false,LIM=8;
 function pcard(p){
  var a=el('article','work sp rv in'+(p[7]?' ft':''));
