@@ -60,6 +60,9 @@ input[type=range]::-moz-range-thumb{width:34px;height:44px;background:#fff;borde
  .cant b{font-size:44px}.btn{width:100%}.pan{padding:20px;margin-top:18px}.t{margin-top:14px}.fila{margin-top:20px}.inc{gap:10px;margin-top:20px}.inc span{font-size:16px}
 }
 /* ---- Version con cards y bordes redondos ---- */
+/* los enlaces del menu llegan con el card a la vista */
+section:not(#inicio){scroll-margin-top:-25svh}section#contacto{scroll-margin-top:-9svh}
+@media(max-height:820px){section#contacto{scroll-margin-top:40px}}
 :root{--r:28px;--r2:18px;--r3:12px}
 .btn{border-radius:var(--r2)}
 section:not(#inicio):not(.paso)>div{background:var(--navy);border-radius:var(--r);padding:clamp(28px,2.6vw,42px);width:min(42vw,620px)}
@@ -82,6 +85,7 @@ header{top:14px;left:var(--m);right:var(--m);background:var(--navy);border-radiu
 .pie{border-radius:var(--r) var(--r) 0 0}
 @media(max-width:860px){
  nav a:last-child{border-radius:var(--r3)}
+ section:not(#inicio){scroll-margin-top:-65svh}section#contacto{scroll-margin-top:-50svh}
  header{top:38px;left:12px;right:12px;padding:8px 8px 8px 18px}.reloj{z-index:11;top:57px;left:auto;right:136px;font-size:24px;letter-spacing:-.02em}
  section:not(#inicio):not(.paso){padding-left:12px;padding-right:12px;padding-bottom:12px}
  section:not(#inicio):not(.paso)>div{width:100%;padding:22px 18px 18px;border-radius:24px}
@@ -91,6 +95,7 @@ header{top:14px;left:var(--m);right:var(--m);background:var(--navy);border-radiu
  #contacto .fila .btn{font-size:16px}
  .cinta{margin:0 12px 40px}
 }
+@media(max-width:860px) and (max-height:800px){section#contacto{scroll-margin-top:calc(825px - 150svh)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style></head><body>
 <canvas id="gl" aria-hidden="true"></canvas><div class="velo"></div><div class="puerta" aria-hidden="true"><b>K-Espacio</b></div>
