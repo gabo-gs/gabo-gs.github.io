@@ -223,7 +223,7 @@ h1 .g{background-image:linear-gradient(100deg,#22d3ee,#a78bfa 25%,#f472b6 50%,#a
 
 <main>
 <section id="proyectos"><div class="wrap">
-<div class="rv"><span class="eyebrow">Proyectos</span><h2>Mis diseños en <span class="g">Figma</span></h2><p class="sub">Presentaciones de mis proyectos. Haz clic en una imagen para ampliarla o abre el archivo directamente en Figma.</p></div>
+<div class="rv"><span class="eyebrow">Proyectos</span><h2>Mis diseños en <span class="g">Figma</span></h2><p class="sub">Presentaciones de mis proyectos. Haz clic en una imagen para ampliarla, abre el archivo en Figma o prueba la página en vivo.</p></div>
 <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-p="all">Todos</button><button class="tab" role="tab" aria-selected="false" data-p="mobile">Apps móviles</button><button class="tab" role="tab" aria-selected="false" data-p="web">Web</button></div>
 <div class="works" id="works"></div>
 <div class="more"><button class="btn" id="pmore"></button></div>
@@ -321,6 +321,7 @@ md.addEventListener('click',function(e){if(e.target===md)close_()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&md.classList.contains('on'))close_()});
 /* proyectos */
 var PR=[
+['p-k-espacio.webp','K-Espacio · concepto 3D','web',['Web','3D interactivo','Three.js'],'Rediseño conceptual para renta de bodegas y oficinas. Recorre un día completo en 3D: calculas cuántas tarimas guardar y una maqueta con medidas cambia de tamaño y se puede girar. Proyecto propio, no encargado por la marca.','k-espacio/',0,2,0,'Ver en vivo ↗'],
 ['p-marca-app.webp','Marca el Cambio','mobile',['App móvil','UI','UX'],'App ciudadana de reportes: inicio, mapa de incidentes, detalle con fotos, botón SOS, listado de reportes y perfil, con una identidad azul marino.','https://www.figma.com/design/hgkpvbZa2WYtQ1SvWe3GIa/Untitled',1,2],
 ['p-intergas-app.webp','Intergas','mobile',['App móvil','UI','CheckGas'],'App de gas: pide cilindros o agenda la recarga de tu tanque, sigue tu entrega en tiempo real y revisa el nivel con CheckGas.','https://www.figma.com/design/RoRXVyAp3zciuvJjVEG9rS/intergas',1,1],
 ['p-simas.webp','SIMAS Torreón App','mobile',['App móvil','UI','UX'],'Del recibo al pago en un solo flujo: consulta, pago y reporte desde la app.','https://www.figma.com/design/321l0atcirZrFsDytGvmR6/SIMAS',1,1],
@@ -339,17 +340,17 @@ var PR=[
 ['p-plataforma-web.webp','Plataforma web','web',['Web','UI'],'Tablero y pantallas de gestión para una plataforma web.','https://www.figma.com/design/p8sj9rO9DLAW0zRUvXT0q8/Untitled',1],
 ['p-ciro-mexico.webp','CIRO México','mobile',['App móvil','UI'],'Pantallas de una app móvil con listados y perfiles, y presentación con mockups.','https://www.figma.com/design/QyjDSYSfOQZGqZXjYuOoCk/Untitled',1],
 ['p-sistema-movil.webp','App móvil · sistema completo','mobile',['App móvil','UX'],'Gran mapa de flujos y pantallas de una app móvil completa.','https://www.figma.com/design/N7MetJQaO1fgHTnjp43CzF/Untitled',1]];
-var pw=$('#works'),pm=$('#pmore'),pfil='all',pexp=false,LIM=9;
+var pw=$('#works'),pm=$('#pmore'),pfil='all',pexp=false,LIM=10;
 function pcard(p){
  var a=el('article','work sp rv in'+(p[7]?' ft'+(p[7]===2?' wide':''):''));
  var nm=p[1].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- a.innerHTML='<div class="bar"><i></i><i></i><i></i><span>'+nm+'.fig</span></div>';
+ a.innerHTML='<div class="bar"><i></i><i></i><i></i><span>'+nm+(p[9]?'.html':'.fig')+'</span></div>';
  var sb=el('button','shot','<img src="'+p[0]+'" alt="Presentación del proyecto '+p[1]+'" loading="lazy" width="1000" height="625"><em>Ampliar ⤢</em>');
  sb.setAttribute('aria-label','Ampliar '+p[1]);
- sb.addEventListener('click',function(){var i=el('img');i.src=p[0];i.alt=p[1];open_(p[1],'<a class="btn s p" target="_blank" rel="noopener" href="'+p[5]+'">Abrir en Figma ↗</a>',i,true,sb)});
+ sb.addEventListener('click',function(){var i=el('img');i.src=p[0];i.alt=p[1];open_(p[1],'<a class="btn s p" target="_blank" rel="noopener" href="'+p[5]+'">'+(p[9]||'Abrir en Figma ↗')+'</a>',i,true,sb)});
  var m=el('div','meta');
  m.innerHTML='<div class="tags">'+(p[7]?'<span class="tag st">★ Destacado</span>':'')+p[3].map(function(x){return '<span class="tag">'+x+'</span>'}).join('')+(p[6]?'<span class="lock" title="Para abrir el archivo en Figma hay que pedir acceso">🔒 Acceso privado</span>':'')+'</div><h3>'+p[1]+'</h3><p>'+p[4]+'</p>';
- var ac=el('div','acts'),l=el('a','btn s p','Abrir en Figma ↗');l.href=p[5];l.target='_blank';l.rel='noopener';ac.appendChild(l);
+ var ac=el('div','acts'),l=el('a','btn s p',p[9]||'Abrir en Figma ↗');l.href=p[5];l.target='_blank';l.rel='noopener';ac.appendChild(l);
  if(p[8]){var l2=el('a','ln',p[8][0]);l2.href=p[8][1];l2.target='_blank';l2.rel='noopener';ac.appendChild(l2)}
  m.appendChild(ac);a.appendChild(sb);a.appendChild(m);return a}
 function prender(){pw.innerHTML='';var list=PR.filter(function(p){return pfil==='all'||p[2]===pfil});var lim=pexp?list.length:Math.min(LIM,list.length);
